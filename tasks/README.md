@@ -29,7 +29,7 @@ git log -10 --oneline --decorate
 
 ## 当前交接
 
-Task 1–3 已在本地验收。需要复跑时，按[仓库 README](../README.md#task-1-local-import)获取数据并运行导入、质控和盲态注释。接手 Task 4 时，使用 Task 2 的 `analysis.h5ad` 和 [Task 3 的预测表、类别定义](../README.md#task-3-blind-cell-type-annotation)。
+Task 1–4 已在本地验收。需要复跑时，按[仓库 README](../README.md#task-1-local-import)执行对应步骤。接手后续对照与盲评时，使用 [Task 3 的预测和类别定义](../README.md#task-3-blind-cell-type-annotation)及 [Task 4 的 PCA、Harmony 嵌入和运行配置](../README.md#task-4-cross-donor-integration)。
 
 ## 开工顺序
 

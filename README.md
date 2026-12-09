@@ -3,9 +3,9 @@
 ## Project tasks
 
 Start with the [task roadmap](tasks/README.md) for the seven phases, handoffs,
-and acceptance checks. Tasks 1–3 have been implemented and verified locally.
-Use the [Task 2 H5AD](#task-2-quality-control-and-h5ad-construction) and
-[Task 3 predictions](#task-3-blind-cell-type-annotation) for integration.
+and acceptance checks. Tasks 1–4 have been implemented and verified locally.
+See [Task 4 cross-donor integration](#task-4-cross-donor-integration) for
+the PCA and Harmony handoff.
 
 ## Data source and downloads
 
@@ -110,3 +110,29 @@ and composition plots, and review cases with cell keys. `run_manifest.json`
 records the input and output hashes, and `reproduce.txt` reruns against the
 exact configuration snapshots. See `handoff.md` inside the run for Task 4 and
 Task 6 joins and scope. Author labels stay with the evaluation custodian.
+
+## Task 4 cross-donor integration
+
+Install the project dependencies, then run from the repository root with the
+verified Task 2 H5AD, Task 3 prediction and class tables, and both run manifests.
+
+```sh
+.venv/bin/python -m pip install -e .
+.venv/bin/analyze integrate \
+  --input runs/task2-qc-v1-final/analysis.h5ad \
+  --predictions runs/task3-annotation-v1/predictions.tsv \
+  --class-definitions runs/task3-annotation-v1/class_definitions.tsv
+```
+
+Both branches use one centered PCA on 2,000 pooled Seurat HVGs, the same
+exact Euclidean neighbor settings, and the same seeded UMAP settings.
+The Harmony branch corrects the shared PCA using `sample_id`. The
+[configuration](configs/integration.yaml) records the settings. Task 3 labels
+are joined by both cell keys and used for coloring and blind case review.
+
+A new run contains `integrated.h5ad` with the full matrices, four embeddings,
+and both neighbor graphs. It also contains the ordered HVG table, the paired
+UMAP figures, `review_cases.tsv`, the config snapshot, the input and output
+hashes, and `reproduce.txt`. For Task 6, use the 30-dimensional PCA and Harmony
+embeddings with the matching keys and frozen evaluation protocol. See
+`handoff.md` in the run for the artifact and case-review details.

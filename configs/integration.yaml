@@ -1,0 +1,24 @@
+version: task4-v1
+seed: 42
+hvg:
+  flavor: seurat
+  n_top_genes: 2000
+  n_bins: 20
+pca:
+  n_components: 30
+  solver: arpack
+  zero_center: true
+neighbors:
+  n_neighbors: 15
+  metric: euclidean
+  algorithm: brute
+umap:
+  min_dist: 0.3
+  spread: 1.0
+  n_epochs: 500
+  init: spectral
+harmony:
+  batch_key: sample_id
+  theta: 2.0
+  lambda: 1.0
+  max_iterations: 20

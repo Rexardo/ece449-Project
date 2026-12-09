@@ -146,14 +146,25 @@ def main(argv: list[str] | None = None) -> int:
     annotate_parser.add_argument("--markers", type=Path, default=Path("configs/markers.tsv"))
     annotate_parser.add_argument("--sample", metavar="GSM_ID", help="limit the blind pilot to one donor")
     annotate_parser.add_argument("--run-id", help="new directory under runs/")
+    integrate_parser = commands.add_parser("integrate", help="compare uncorrected PCA and Harmony by donor")
+    integrate_parser.add_argument("--input", type=Path, required=True, help="verified Task 2 analysis.h5ad")
+    integrate_parser.add_argument("--predictions", type=Path, required=True, help="Task 3 cohort predictions.tsv")
+    integrate_parser.add_argument("--class-definitions", type=Path, help="Task 3 class_definitions.tsv (default: sibling of predictions)")
+    integrate_parser.add_argument("--config", type=Path, default=Path("configs/integration.yaml"))
+    integrate_parser.add_argument("--run-id", help="new directory under runs/")
     args = parser.parse_args(argv)
     try:
-        annotate(args)
+        if args.command == "integrate":
+            from .integration import integrate
+
+            integrate(args)
+        else:
+            annotate(args)
     except ValidationError as error:
         print(f"validation failed: {error}", file=sys.stderr)
         return 1
     except (OSError, ValueError, TypeError) as error:
-        print(f"annotation failed: could not process project files ({type(error).__name__})", file=sys.stderr)
+        print(f"{args.command} failed: could not process project files ({type(error).__name__})", file=sys.stderr)
         return 1
     return 0
 
