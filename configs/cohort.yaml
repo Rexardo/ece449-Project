@@ -1,0 +1,24 @@
+study_id: GSE84133
+csv:
+  cell_id_header: ""
+  barcode_header: barcode
+  reference_label_header: assigned_cluster
+  first_gene_column: 4  # One-based. Each remaining header is a gene identifier.
+  expected_gene_count: 20125
+archive_date: "2026-12-09"  # Local archive creation date (Asia/Shanghai).
+samples:
+  - sample_id: GSM2230757
+    alias: human1
+    archive: GSM2230757_human1_umifm_counts.csv.gz
+    source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2230nnn/GSM2230757/suppl/GSM2230757_human1_umifm_counts.csv.gz
+    source_sha256: 6fdee6c7f0c2c3098f851c761d7fafa4f9a359af200703258f7fda255ddd3e69
+  - sample_id: GSM2230758
+    alias: human2
+    archive: GSM2230758_human2_umifm_counts.csv.gz
+    source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2230nnn/GSM2230758/suppl/GSM2230758_human2_umifm_counts.csv.gz
+    source_sha256: 376bbea51a35096b56e3e30b36e33b8a43ead9abcf5c5c87b4fcbfd04e76d5d7
+  - sample_id: GSM2230759
+    alias: human3
+    archive: GSM2230759_human3_umifm_counts.csv.gz
+    source_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2230nnn/GSM2230759/suppl/GSM2230759_human3_umifm_counts.csv.gz
+    source_sha256: 187c77c0914043e2d56253a634b8cad5194ef87a64109e4f824df303ff5c215f

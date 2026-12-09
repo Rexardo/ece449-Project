@@ -1,2 +1,7 @@
 .env
 .DS_Store
+/.venv/
+/data/
+/runs/
+__pycache__/
+*.egg-info/
