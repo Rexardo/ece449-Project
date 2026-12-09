@@ -100,11 +100,11 @@ def cell_keys(adata: ad.AnnData) -> list[tuple[str, str]]:
     return list(zip(adata.obs["sample_id"], adata.obs["source_cell_id"], strict=True))
 
 
-def read_blind_h5ad(path: Path, cohort: Cohort, sample: Sample) -> ad.AnnData:
+def read_blind_h5ad(path: Path, sample_id: str, expected_gene_count: int) -> ad.AnnData:
     try:
         adata = ad.read_h5ad(path)
     except Exception:
-        raise ValidationError(f"{sample.sample_id}: H5AD could not be reopened") from None
+        raise ValidationError(f"{sample_id}: H5AD could not be reopened") from None
 
     if (
         tuple(adata.obs.columns) != OBS_COLUMNS
@@ -114,30 +114,30 @@ def read_blind_h5ad(path: Path, cohort: Cohort, sample: Sample) -> ad.AnnData:
         or any((adata.uns, adata.layers, adata.obsm, adata.varm, adata.obsp, adata.varp))
         or adata.raw is not None
     ):
-        raise ValidationError(f"{sample.sample_id}: unexpected fields in the blind H5AD")
+        raise ValidationError(f"{sample_id}: unexpected fields in the blind H5AD")
     if (
         not adata.n_obs
-        or adata.n_vars != cohort.expected_gene_count
+        or adata.n_vars != expected_gene_count
         or not adata.obs_names.is_unique
         or not adata.var_names.is_unique
         or not all(gene.strip() for gene in adata.var_names)
     ):
-        raise ValidationError(f"{sample.sample_id}: invalid H5AD dimensions or IDs")
+        raise ValidationError(f"{sample_id}: invalid H5AD dimensions or IDs")
     if (
         not isspmatrix_csr(adata.X)
         or not np.issubdtype(adata.X.dtype, np.integer)
         or np.any(adata.X.data < 0)
     ):
-        raise ValidationError(f"{sample.sample_id}: H5AD must contain non-negative sparse integer counts")
+        raise ValidationError(f"{sample_id}: H5AD must contain non-negative sparse integer counts")
 
     keys = cell_keys(adata)
     if (
         len(set(keys)) != len(keys)
-        or any(sid != sample.sample_id or not cid.strip() for sid, cid in keys)
+        or any(sid != sample_id or not cid.strip() for sid, cid in keys)
         or adata.obs_names.tolist() != [f"{sid}:{cid}" for sid, cid in keys]
         or not all(barcode.strip() for barcode in adata.obs["barcode"])
     ):
-        raise ValidationError(f"{sample.sample_id}: H5AD cell keys failed validation")
+        raise ValidationError(f"{sample_id}: H5AD cell keys failed validation")
     return adata
 
 
@@ -193,7 +193,7 @@ def stage_ingest(
             output.parent.mkdir(parents=True)
             adata.write_h5ad(output, compression="gzip", convert_strings_to_categoricals=False)
 
-            reopened = read_blind_h5ad(output, cohort, sample)
+            reopened = read_blind_h5ad(output, sample.sample_id, cohort.expected_gene_count)
             if (
                 not reopened.obs.equals(adata.obs)
                 or not reopened.var_names.equals(adata.var_names)
@@ -242,7 +242,7 @@ def verify(data: Path, cohort: Cohort) -> list[dict[str, str]]:
     for sample, row in zip(cohort.samples, manifest, strict=True):
         checked_archive(data, sample)
         output = data / sample.output_path
-        adata = read_blind_h5ad(output, cohort, sample)
+        adata = read_blind_h5ad(output, sample.sample_id, cohort.expected_gene_count)
         if row != manifest_row(cohort, sample, adata, output):
             raise ValidationError(f"{sample.sample_id}: manifest metadata or output SHA-256 mismatch")
         expected_keys.extend(cell_keys(adata))

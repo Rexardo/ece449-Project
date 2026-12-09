@@ -3,8 +3,9 @@
 ## Project tasks
 
 Start with the [task roadmap](tasks/README.md) for the seven phases, handoffs,
-and acceptance checks. Task 1 has been implemented and verified locally.
-For the next handoff, see [Task 2 quality control and H5AD construction](tasks/02-qc-and-h5ad.md).
+and acceptance checks. Tasks 1 and 2 have been implemented and verified locally.
+Start from [Task 2 quality control outputs](#task-2-quality-control-and-h5ad-construction)
+when preparing data for annotation or integration.
 
 ## Data source and downloads
 
@@ -56,3 +57,31 @@ Give the blind analysis environment only `data/blind/` and its analysis tools.
 Keep the original archives and the evaluation TSV in the custodian's environment.
 The verification command is for the custodian because it compares blind keys
 against the evaluation table. Import and verification emit validation summaries.
+
+## Task 2 quality control and H5AD construction
+
+Run from the repository root with the manifest and three count files under
+`data/blind/`. Install the project if the environment lacks the plotting
+dependency.
+
+```sh
+.venv/bin/python -m pip install -e .
+.venv/bin/prepare build --qc-only --sample GSM2230757
+.venv/bin/prepare build --qc-only
+.venv/bin/prepare build
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Each `prepare build` invocation creates a new directory under `runs/`. Use `--run-id NAME` to
+choose an unused directory name. Preview runs write QC metrics before filtering.
+The full build applies the shared lower thresholds in [the QC configuration](configs/qc.yaml).
+
+| Build output | Contents |
+| --- | --- |
+| `analysis.h5ad` | Three donors with sparse log1p-normalized `X` and the aligned raw UMI `counts` layer |
+| `qc_pre_summary.tsv`, `qc_before.png`, `qc_after.png` | Donor distributions before and after filtering |
+| `qc_cells.tsv`, `qc_summary.tsv` | Cell-level QC decisions and per-donor retention. Rule counts are tallied independently |
+| `gene_alignment.tsv`, `qc.yaml`, `run_manifest.json` | Gene alignment, exact configuration, input and output checksums, and software versions |
+
+See the [Task 2 acceptance checklist](tasks/02-qc-and-h5ad.md) for handoff
+requirements. The CLI reopens and validates the build before publishing the run.

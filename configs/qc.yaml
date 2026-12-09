@@ -1,0 +1,23 @@
+version: task2-v1
+qc:
+  min_total_counts: 1500
+  min_detected_genes: 800
+normalization:
+  target_sum: 10000
+rationale:
+  min_total_counts: >-
+    Task 2 prefilter QC put the 1st percentile at 1618.36, 1572.84, and
+    1642.44 UMIs for human1, human2, and human3. The shared floor of 1500
+    targets only the sparsest lower tail across all three donors.
+  min_detected_genes: >-
+    The matching 1st percentiles were 873.72, 830.46, and 835.04 genes.
+    The floor of 800 screens for very limited gene coverage independently
+    of the UMI floor. A cell is kept only if it meets both minima.
+  mitochondrial_qc: >-
+    The input gene symbols matched zero of the 37 canonical human
+    mitochondrial genome symbols in every donor. A mitochondrial count
+    fraction is unavailable from these inputs.
+  upper_tail: >-
+    Donors differ in their high-count tails, and count summaries alone
+    cannot distinguish high-RNA-content cells from doublets. This QC
+    uses lower-tail rules only. The same thresholds apply to all donors.

@@ -16,9 +16,19 @@ def main(argv: list[str] | None = None) -> int:
     ingest = commands.add_parser("ingest", help="validate and import the configured local archives")
     ingest.add_argument("--pilot-sample", metavar="GSM_ID", help="validate one sample without publishing artifacts")
     commands.add_parser("verify", help="reopen published artifacts and verify checksums and cell keys")
+    build = commands.add_parser("build", help="run blind QC or build a normalized analysis H5AD")
+    build.add_argument("--run-id", help="new directory name under runs/")
+    build.add_argument("--qc-only", action="store_true", help="write prefilter QC without applying thresholds")
+    build.add_argument("--sample", metavar="GSM_ID", help="limit prefilter QC to one pilot sample")
     args = parser.parse_args(argv)
 
     try:
+        if args.command == "build":
+            from .build import run_build
+
+            run_build(args.root, args.run_id, args.qc_only, args.sample)
+            return 0
+
         cohort = load_cohort(args.root / "configs/cohort.yaml")
         data = args.root / "data"
         with (data / ".task1.lock").open("a") as lock:
