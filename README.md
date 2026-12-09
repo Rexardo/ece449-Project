@@ -1,8 +1,37 @@
 # ECE 449 single-cell project
 
+## Project tasks
+
+Start with the [task roadmap](tasks/README.md) for the seven phases, handoffs,
+and acceptance checks. Task 1 has been implemented and verified locally.
+For the next handoff, see [Task 2 quality control and H5AD construction](tasks/02-qc-and-h5ad.md).
+
+## Data source and downloads
+
+Task 1 uses three human pancreatic islet single-cell RNA-seq samples from the NCBI
+Gene Expression Omnibus series [GSE84133](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84133).
+Download the three original GEO supplementary count archives and save them
+under `data/restricted/` in this repository. Keep the `.csv.gz` format and the
+filenames shown below.
+
+| Project sample | GEO sample record | Download the original archive |
+| --- | --- | --- |
+| human1 | [GSM2230757](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2230757) | [GSM2230757_human1_umifm_counts.csv.gz](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2230nnn/GSM2230757/suppl/GSM2230757_human1_umifm_counts.csv.gz) |
+| human2 | [GSM2230758](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2230758) | [GSM2230758_human2_umifm_counts.csv.gz](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2230nnn/GSM2230758/suppl/GSM2230758_human2_umifm_counts.csv.gz) |
+| human3 | [GSM2230759](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2230759) | [GSM2230759_human3_umifm_counts.csv.gz](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2230nnn/GSM2230759/suppl/GSM2230759_human3_umifm_counts.csv.gz) |
+
+Each archive is also listed under **Supplementary file** on its GEO sample page.
+`prepare ingest` verifies each archive against the SHA-256 recorded in
+[the cohort configuration](configs/cohort.yaml). The configuration's archive date
+records the local creation date of the copies used for the original Task 1 run.
+
+The GEO archives contain author-assigned cell types. The person responsible for
+the reference labels runs the import. Teammates starting Task 2 use the resulting
+`data/blind/` directory, which contains the label-free H5ADs and manifest.
+
 ## Task 1 local import
 
-Run from the Developer `Project/` directory. The project was tested with Python 3.13 on macOS.
+Run from the repository root. The project was tested with Python 3.13 on macOS.
 
 ```sh
 python3.13 -m venv .venv
@@ -13,11 +42,9 @@ python3.13 -m venv .venv
 .venv/bin/prepare verify
 ```
 
-The import reads the existing archives in `data/restricted/`. The archive names,
-original GEO URLs, layout, and required input hashes are in `configs/cohort.yaml`.
-The archive date reflects the local files' creation date. The pilot writes and
-reopens temporary files to verify the complete import path. The cohort command
-publishes all three samples after the staged outputs pass validation.
+The pilot writes and reopens temporary files to verify the complete import
+path. The cohort command publishes all three samples after the staged outputs
+pass validation.
 
 | Path | Contents |
 | --- | --- |
