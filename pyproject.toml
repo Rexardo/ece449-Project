@@ -18,3 +18,4 @@ dependencies = [
 
 [project.scripts]
 prepare = "ece449.prepare:main"
+analyze = "ece449.analyze:main"

@@ -1,0 +1,23 @@
+cell_type	gene_symbol	role	source	evidence
+alpha	GCG	primary	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A alpha hormone marker
+alpha	LOXL4	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A alpha-enriched expression
+alpha	TTR	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC11802906/	Human pancreatic atlas Results alpha cell marker panel
+beta	INS	primary	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A beta hormone marker
+beta	IAPP	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A beta-enriched expression
+beta	MAFA	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Table S2 beta marker
+delta	SST	primary	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A delta hormone marker
+delta	PRG4	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A delta-enriched expression
+delta	HHEX	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC11030320/	Human pancreatic islet study Extended Data Figure 1 delta marker
+delta	LEPR	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5069352/	Segerstolpe et al. 2016 Figure 2 delta-enriched expression
+gamma	PPY	primary	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A pancreatic polypeptide marker
+gamma	SERTM1	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A PP-enriched expression
+gamma	SLC6A4	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC9626680/	Human islet transcriptomic landscape Figure 2 gamma marker
+acinar	PRSS1	primary	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A acinar marker
+acinar	PNLIP	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A acinar-enriched expression
+acinar	CPA1	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5228327/	Baron et al. 2016 Figure 2 acinar-associated expression
+ductal	KRT19	primary	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A ductal marker
+ductal	SPP1	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC5092539/	Muraro et al. 2016 Figure 1A ductal-enriched expression
+ductal	CFTR	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC11030320/	Human pancreatic islet study Figure 1f ductal marker
+endothelial	PECAM1	primary	https://pmc.ncbi.nlm.nih.gov/articles/PMC11030320/	Human pancreatic islet study Figure 1f endothelial marker
+endothelial	VWF	primary	https://pmc.ncbi.nlm.nih.gov/articles/PMC11030320/	Human pancreatic islet study Figure 1f endothelial marker
+endothelial	CDH5	support	https://pmc.ncbi.nlm.nih.gov/articles/PMC11802906/	Human pancreatic endothelial atlas generic endothelial marker

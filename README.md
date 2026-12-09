@@ -3,9 +3,9 @@
 ## Project tasks
 
 Start with the [task roadmap](tasks/README.md) for the seven phases, handoffs,
-and acceptance checks. Tasks 1 and 2 have been implemented and verified locally.
-Start from [Task 2 quality control outputs](#task-2-quality-control-and-h5ad-construction)
-when preparing data for annotation or integration.
+and acceptance checks. Tasks 1–3 have been implemented and verified locally.
+Use the [Task 2 H5AD](#task-2-quality-control-and-h5ad-construction) and
+[Task 3 predictions](#task-3-blind-cell-type-annotation) for integration.
 
 ## Data source and downloads
 
@@ -85,3 +85,28 @@ The full build applies the shared lower thresholds in [the QC configuration](con
 
 See the [Task 2 acceptance checklist](tasks/02-qc-and-h5ad.md) for handoff
 requirements. The CLI reopens and validates the build before publishing the run.
+
+## Task 3 blind cell-type annotation
+
+Use the verified Task 2 H5AD and its sibling run manifest. Install the project
+after pulling the code to register the `analyze` command.
+
+```sh
+.venv/bin/python -m pip install -e .
+.venv/bin/analyze annotate --input runs/task2-qc-v1-final/analysis.h5ad --sample GSM2230757
+.venv/bin/analyze annotate --input runs/task2-qc-v1-final/analysis.h5ad
+```
+
+Specify `--run-id` to name a new run directory. The default inputs for scoring
+are [markers.tsv](configs/markers.tsv) and the frozen
+[annotation.yaml](configs/annotation.yaml). Marker scores are weighted means of
+available log1p expression values from H5AD `X`. A call requires primary and
+supporting evidence, and competing qualified types require a sufficient score
+margin. `Unknown` is an explicit abstention with a reason.
+
+Each run includes `predictions.tsv`, `class_definitions.tsv`, the marker
+coverage and source table, donor and Unknown summaries, marker expression
+and composition plots, and review cases with cell keys. `run_manifest.json`
+records the input and output hashes, and `reproduce.txt` reruns against the
+exact configuration snapshots. See `handoff.md` inside the run for Task 4 and
+Task 6 joins and scope. Author labels stay with the evaluation custodian.

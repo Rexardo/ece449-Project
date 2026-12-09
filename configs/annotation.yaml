@@ -1,0 +1,49 @@
+version: task3-v1
+scoring:
+  method: weighted_mean_log1p
+  primary_weight: 2
+  support_weight: 1
+  min_available_markers_per_type: 2
+  min_detected_markers_per_cell: 2
+  min_top_score: 1.5
+  min_score_margin: 0.5
+cell_types:
+  alpha:
+    description: Glucagon-producing pancreatic alpha cell
+    min_primary_expression: 3.5
+  beta:
+    description: Insulin-producing pancreatic beta cell
+    min_primary_expression: 5.1
+  delta:
+    description: Somatostatin-producing pancreatic delta cell
+    min_primary_expression: 5.5
+  gamma:
+    description: Pancreatic polypeptide-producing gamma or PP cell
+    min_primary_expression: 3.5
+  acinar:
+    description: Exocrine pancreatic acinar cell
+    min_primary_expression: 2.5
+  ductal:
+    description: Pancreatic ductal epithelial cell
+    min_primary_expression: 2.2
+  endothelial:
+    description: Vascular endothelial cell
+    min_primary_expression: 2.0
+rationale: >-
+  Frozen after the blind human1 pilot, with identical numeric settings.
+  Pilot GCG, INS, and SST had substantial expression outside the high
+  tails (GCG P75 1.91 and P90 5.66, INS median 4.22 and P75 7.37,
+  SST P75 4.05 and P90 7.89). The higher endocrine primary floors
+  prioritize strong expression, with lower floors for rarer non-endocrine
+  signals. Primary markers receive weight 2 and other markers weight 1.
+  At least two panel genes must be present and detected per call. Among
+  types passing the evidence gates, a 0.5 lead guards against close
+  scores. The pilot produced 302 Unknown calls across 1929 cells, including
+  201 low-primary and 97 low-marker-detection cases. The same settings apply
+  across donors. Scores are rule evidence and are uncalibrated.
+pilot:
+  run_id: task3-pilot-human1
+  sample_id: GSM2230757
+  n_cells: 1929
+  n_unknown: 302
+  prediction_sha256: ed8dfd8b05bf05730e56964b30e77646d158565b44ad0055257c4b3d24b75a59

@@ -16,7 +16,7 @@
 
 ## 当前交接
 
-Task 1 的导入工具和三个供体的 H5AD 已在本地验收。需要复跑时，按[仓库 README](../README.md#task-1-local-import)获取数据并运行导入。接手 Task 2 时，从标签保管人提供的 `data/blind/` 和[阶段 02 验收清单](02-qc-and-h5ad.md)开始。
+Task 1–3 已在本地验收。需要复跑时，按[仓库 README](../README.md#task-1-local-import)获取数据并运行导入、质控和盲态注释。接手 Task 4 时，使用 Task 2 的 `analysis.h5ad` 和 [Task 3 的预测表、类别定义](../README.md#task-3-blind-cell-type-annotation)。
 
 ## 开工顺序
 
