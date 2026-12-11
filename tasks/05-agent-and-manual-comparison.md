@@ -8,6 +8,8 @@
 
 为 [阶段 01–02](01-data-and-blinding.md) 的 `prepare` 和 [阶段 03–04](03-cell-type-annotation.md) 的 `analyze` 定义命令、参数、输出目录和失败状态。可提前用单样本试跑两个 skill。正式对照使用同一份已验证的三供体去标签输入和冻结的默认配置。
 
+实际执行和复跑见[冻结对照协议](task5-protocol.md)。可复用入口是[样本准备 skill](../skills/ece449-sample-preparation/SKILL.md)和[分析复核 skill](../skills/ece449-analysis-review/SKILL.md)。
+
 ## 执行任务
 
 | 实现项 | 职责 | 必须留下的记录 |

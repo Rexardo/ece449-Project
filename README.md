@@ -136,3 +136,14 @@ UMAP figures, `review_cases.tsv`, the config snapshot, the input and output
 hashes, and `reproduce.txt`. For Task 6, use the 30-dimensional PCA and Harmony
 embeddings with the matching keys and frozen evaluation protocol. See
 `handoff.md` in the run for the artifact and case-review details.
+
+## Task 5 agent and manual comparison
+
+Use the [frozen comparison protocol](tasks/task5-protocol.md) and the
+[sample preparation skill](skills/ece449-sample-preparation/SKILL.md) and
+[analysis review skill](skills/ece449-analysis-review/SKILL.md). Preparing a
+study creates separate blind workspaces for the manual run, agent run and agent
+repeat. Each workspace has its own logs, stage artifacts and formal run
+manifest. After the runs, invoke `.venv/bin/python scripts/task5.py compare`
+from the repository root to refresh the comparison table. The protocol
+records the matching rules and the numerical tolerances.
