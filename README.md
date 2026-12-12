@@ -3,9 +3,20 @@
 ## Project tasks
 
 Start with the [task roadmap](tasks/README.md) for the seven phases, handoffs,
-and acceptance checks. Tasks 1–4 have been implemented and verified locally.
+and acceptance checks. Tasks 1–5 have been implemented and verified locally.
 See [Task 4 cross-donor integration](#task-4-cross-donor-integration) for
 the PCA and Harmony handoff.
+
+## Branches
+
+| Branch | Suggested local checkout | Purpose |
+| --- | --- | --- |
+| `main` | `Project/main/` | Shared project code, task guides, and the formal Task 5 protocol. Start here for Task 6 and later tasks. |
+| `experiment/task5-missing-predictions` | `Project/task5-missing-predictions/` | Task 5 follow-up experiment comparing the fixed script and a fresh agent session when `predictions.tsv` is missing before integration. |
+
+Run commands from the checkout for the branch you are working on. The
+experiment reads the formal Task 5 artifacts from the main checkout and writes
+its own logs and results under its checkout's `runs/`.
 
 ## Data source and downloads
 
