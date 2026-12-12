@@ -6,13 +6,13 @@
 
 ## 复跑
 
-在实验 worktree 根目录运行，指定新的目录名。正式 Task 5 产物和其 Python 环境从原项目读取。
+在实验 worktree 根目录运行，使用尚未占用的运行 ID。下面的命令从同级的 `main/` 工作区读取正式 Task 5 产物和 Python 环境。
 
 ```sh
-project="/Users/rexardo/Developer/ECE 449/Project"
+project="$(cd ../main && pwd)"
 PYTHONDONTWRITEBYTECODE=1 "$project/.venv/bin/python" \
   experiments/task5_missing_predictions.py --baseline "$project" \
-  --run-id missing-predictions-replay
+  --run-id missing-predictions-local-replay
 ```
 
 输出在 runs/ 对应实验目录。comparison.tsv 记录从启动到进程退出的墙钟时间，Agent 行包含会话启动、推理、CLI 调用和会话内验收。人工介入采用 Task 5 的运行中口径。会话启动前的授权与准备、释放进程后的独立验证单独看待。
